@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1B2430">
+<title>Weekend PM + BA Track</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23DC9A34'/%3E%3Cpath d='M9 16l5 5 9-10' fill='none' stroke='%23241a05' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app">
+  <nav class="sidebar" aria-label="Main">
+    <div class="brand">
+      <div class="brand-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#241a05" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+      <div><b>Weekend<br>PM + BA Track</b><small>IT project specialist path</small></div>
+    </div>
+    <button class="nav" data-view="dashboard" data-ico="grid">Dashboard</button>
+    <button class="nav" data-view="roadmap" data-ico="route">Roadmap</button>
+    <button class="nav" data-view="certs" data-ico="medal">Certifications</button>
+    <button class="nav" data-view="habits" data-ico="bolt">On the job</button>
+    <button class="nav" data-view="awards" data-ico="star">Achievements</button>
+    <div class="side-foot">
+      <div class="hide-s">Weekend sessions, 4 hours max. Progress saves automatically and syncs across your devices.</div>
+      <div class="row">
+        <button class="sbtn" id="exportBtn">Export progress</button>
+        <button class="sbtn" id="importBtn">Import progress</button>
+        <button class="sbtn" id="signOutBtn">Sign out</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+      <button class="linkbtn hide-s" id="resetBtn">Reset all progress</button>
+    </div>
+  </nav>
+  <main class="main">
+    <header class="top">
+      <div><h1 id="pgTitle">Dashboard</h1><p id="pgSub"></p></div>
+      <div class="top-r">
+        <span class="saved" id="saved"><span class="dot"></span>Saved</span>
+        <button class="btn" id="logBtn">+ Log study time</button>
+      </div>
+    </header>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+<div class="ov" id="logOv"><div class="modal" role="dialog" aria-label="Log study time">
+  <h3>Log a study session</h3>
+  <div class="fld"><label for="logDate">Date</label><input type="date" id="logDate"></div>
+  <div class="fld"><label for="logHrs">Hours (0.25 to 4 per session)</label><input type="number" id="logHrs" min="0.25" max="4" step="0.25" value="2"></div>
+  <div class="acts"><button class="btn ghost" id="logCancel">Cancel</button><button class="btn" id="logSave">Save</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="login" id="login" role="dialog" aria-modal="true" aria-labelledby="loginH">
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <div class="brand-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#241a05" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+    <h2 id="loginH">Sign in</h2>
+    <p>Enter your password to load and save your progress on this device.</p>
+    <input type="text" name="username" value="issa" autocomplete="username" hidden>
+    <input type="password" id="pw" name="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+    <div class="login-err" id="loginErr" role="alert"></div>
+    <button class="btn" id="loginBtn" type="submit">Sign in</button>
+  </form>
+</div>
+<script src="/sync-core.js"></script>
+<script src="/data.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
